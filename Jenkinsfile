@@ -35,7 +35,7 @@ pipeline {
             emailext (
                 subject: "ÉXITO: Build #${env.BUILD_NUMBER} - ${env.JOB_NAME}",
                 body: "El pipeline Java pasó Build, Test y Deploy correctamente.\nDetalles: ${env.BUILD_URL}",
-                to: "tu_correo@gmail.com"
+                to: '$DEFAULT_RECIPIENTS'
             )
         }
         failure {
@@ -43,7 +43,7 @@ pipeline {
             emailext (
                 subject: "FALLO: Build #${env.BUILD_NUMBER} - ${env.JOB_NAME}",
                 body: "Se produjo un error en el pipeline.\nRevisa la consola: ${env.BUILD_URL}console",
-                to: "tu_correo@gmail.com"
+                to: '$DEFAULT_RECIPIENTS'
             )
         }
     }
